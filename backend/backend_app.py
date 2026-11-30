@@ -101,5 +101,23 @@ def update_post(post_id):
     return jsonify(post), 200
 
 
+@app.route('/api/posts/search', methods=['GET'])
+def search_posts():
+    title = request.args.get('title')
+    content = request.args.get('content')
+
+    # Filter posts based on the provided search parameters
+    results = []
+
+    for post in POSTS:
+        title_match = title and title.lower() in post['title'].lower()
+        content_match = content and content.lower() in post['content'].lower()
+
+        if title_match or content_match:
+            results.append(post)
+
+    return jsonify(results), 200
+
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5002, debug=True)
