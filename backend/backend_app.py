@@ -74,5 +74,32 @@ def delete_post(post_id):
     }), 200
 
 
+@app.route('/api/posts/<int:post_id>', methods=['PUT'])
+def update_post(post_id):
+    data = request.get_json()
+
+    # Find the post by ID
+    post = None
+    for p in POSTS:
+        if p['id'] == post_id:
+            post = p
+            break
+
+    # Check if the post exists
+    if post is None:
+        return jsonify({
+            "error": f"Post with id {post_id} not found."
+        }), 404
+
+    # Update only the fields provided in the request
+    if 'title' in data:
+        post['title'] = data['title']
+
+    if 'content' in data:
+        post['content'] = data['content']
+
+    return jsonify(post), 200
+
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5002, debug=True)
